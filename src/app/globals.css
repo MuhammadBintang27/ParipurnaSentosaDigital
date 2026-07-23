@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+/*
+ * Dark mode dikendalikan lewat atribut data-theme di <html> (di-set oleh
+ * script anti-flash di layout, default mengikuti preferensi sistem). Varian
+ * `dark:` di Tailwind diarahkan ke selector ini, bukan lagi prefers-color-scheme,
+ * supaya tombol toggle bisa menimpanya.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens. Ganti nilai di :root (dan blok dark mode di bawah) untuk
+ * mengubah tema di seluruh situs — semua komponen memakai token ini,
+ * bukan hex langsung.
+ */
+:root {
+  /* Primary — biru medis */
+  --primary-50: #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-300: #93c5fd;
+  --primary-400: #60a5fa;
+  --primary-500: #3b82f6;
+  --primary-600: #2563eb;
+  --primary-700: #1d4ed8;
+  --primary-800: #1e40af;
+  --primary-900: #1e3a8a;
+  --primary-950: #172554;
+
+  /* Neutral */
+  --neutral-50: #f9fafb;
+  --neutral-100: #f3f4f6;
+  --neutral-200: #e5e7eb;
+  --neutral-300: #d1d5db;
+  --neutral-400: #9ca3af;
+  --neutral-500: #6b7280;
+  --neutral-600: #4b5563;
+  --neutral-700: #374151;
+  --neutral-800: #1f2937;
+  --neutral-900: #111827;
+
+  /* Semantic */
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  /* Accent — emas (dipakai untuk aksen pada permukaan gelap, mis. navbar) */
+  --accent: #fbbf24;
+  --accent-foreground: #422006;
+
+  /* Accent — cyan/teal, dipadukan dengan primary untuk gradient identitas
+     brand (hero, CTA, icon container, tombol utama). */
+  --accent-cyan: #06b6d4;
+  --accent-teal: #14b8a6;
+
+  /* Surface — putih bersih, dengan satu tint biru sangat muda untuk
+     memberi ritme pada section tertentu (mis. band "coverage"). */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --soft-background: #f0f7ff;
+
+  /* Footer — biru tua tetap, terlepas dari mode terang/gelap. */
+  --footer-bg: #0f172a;
+  --footer-foreground: #f8fafc;
+  --footer-muted: #94a3b8;
+  --footer-border: rgba(255, 255, 255, 0.08);
+
+  /* Brand aliases used by components */
+  --color-primary: var(--primary-600);
+  --color-primary-hover: var(--primary-700);
+  --color-primary-foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  --color-primary-950: var(--primary-950);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-teal: var(--accent-teal);
+
+  --color-soft-background: var(--soft-background);
+
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-border: var(--footer-border);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-inter);
+  --font-mono: var(--font-mono-src);
+}
+
+:root[data-theme="dark"] {
+  /* Palet gelap slate-biru — senada dengan identitas medis (bukan hitam
+     netral). Background paling gelap, card sedikit terangkat di atasnya,
+     soft-background sebagai band section di antaranya. */
+  --background: #0a0f1a;
+  --foreground: #e8eef7;
+  --muted: #17223a;
+  --muted-foreground: #94a3b8;
+  --border: #23304a;
+  --card: #111a2e;
+  --card-foreground: #e8eef7;
+  --soft-background: #0d1424;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Judul memakai display font (Inter, sama dengan body) secara otomatis di
+   seluruh situs. Ganti --font-display di layout untuk mengubahnya sekaligus. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), var(--font-sans), Arial, sans-serif;
+}
+
+/*
+ * Utility dekoratif tambahan (dipakai halaman publik). Tetap memakai token di
+ * atas supaya ikut berganti saat tema diubah.
+ */
+
+/* Grid halus untuk latar section hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Fade latar dekoratif agar menyatu dengan background */
+.mask-fade-b {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+.mask-fade-radial {
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+/* Fade kiri-kanan untuk band yang di-scroll horizontal (mis. logo klien) */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+/* Teks gradient brand */
+.text-gradient {
+  background-image: linear-gradient(
+    120deg,
+    var(--primary-500) 0%,
+    var(--primary-700) 55%,
+    var(--primary-900) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient brand utama — biru tua → biru royal → teal. Dipakai pada hero,
+   CTA, icon container, dan tombol utama sebagai identitas visual inti. */
+.bg-brand-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--primary-900) 0%,
+    var(--primary-600) 45%,
+    var(--accent-teal) 100%
+  );
+}
+
+/* Noise sangat halus di atas permukaan gradient agar terasa premium,
+   bukan flat — dipakai sebagai layer dekoratif (aria-hidden) beropacity rendah. */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Konten artikel (HTML dari editor) — gaya tipografi dasar. */
+.article {
+  color: var(--foreground);
+  line-height: 1.75;
+}
+.article > * + * {
+  margin-top: 1.25em;
+}
+.article h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 2em;
+}
+.article h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.6em;
+}
+.article p,
+.article li {
+  color: var(--muted-foreground);
+}
+.article a {
+  color: var(--primary-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.article ul,
+.article ol {
+  padding-left: 1.4em;
+}
+.article ul {
+  list-style: disc;
+}
+.article ol {
+  list-style: decimal;
+}
+.article blockquote {
+  border-left: 3px solid var(--primary-300);
+  padding-left: 1em;
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+.article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.article code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+  background: var(--muted);
+  padding: 0.15em 0.4em;
+  border-radius: 0.35rem;
+}
+
+/* Animasi masuk halus, hormati prefers-reduced-motion */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
+
+/* Band logo berjalan (mis. klien/mitra) — konten diduplikasi 2x di markup,
+   animasi menggeser tepat separuh lebar supaya loop-nya mulus. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+.animate-marquee-reverse {
+  animation: marquee 36s linear infinite reverse;
+}
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
+
+/* Diagram integrasi (hub-and-spoke) — cincin berputar, garis data mengalir,
+   dan badge yang mengambang pelan agar diagram terasa "hidup". */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.animate-dash-flow {
+  stroke-dasharray: 3 5;
+  animation: dash-flow 1.4s linear infinite;
+}
+
+@keyframes float-badge {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-8px);
+  }
+}
+.animate-float {
+  animation: float-badge 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-dash-flow,
+  .animate-float {
+    animation: none;
+  }
+}
+
+/* Bar chart hero — batang tumbuh saat mount, dari bawah ke atas. */
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.animate-bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-bar-grow {
+    animation: none;
+  }
+}
+
+/*
+ * Override khusus dark mode untuk class dekoratif. Selector [data-theme="dark"]
+ * (specificity lebih tinggi dari class dasar) memastikan aturan ini menang tanpa
+ * bergantung pada urutan di file.
+ */
+/* Link artikel: biru lebih terang agar kontras di latar gelap. */
+[data-theme="dark"] .article a {
+  color: var(--primary-400);
+}
+
+/* Teks gradient: geser ke rentang biru terang supaya tetap terlihat di latar
+   gelap (primary-900 nyaris tak tampak). */
+[data-theme="dark"] .text-gradient {
+  background-image: linear-gradient(
+    120deg,
+    var(--primary-300) 0%,
+    var(--primary-400) 55%,
+    var(--primary-500) 100%
+  );
+}
+
+/* Gradient brand versi gelap: luminance & saturasi diturunkan supaya tidak
+   "menyala" di atas latar slate, dan ujungnya cukup gelap agar menyatu mulus
+   dengan section near-black di bawah hero. Light mode tetap memakai versi
+   terang. */
+[data-theme="dark"] .bg-brand-gradient {
+  background-image: linear-gradient(
+    135deg,
+    #0d1a33 0%,
+    #14346b 50%,
+    #10525a 100%
+  );
+}
