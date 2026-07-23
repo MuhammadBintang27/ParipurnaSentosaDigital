@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactElement, SVGProps } from "react";
 import Image from "next/image";
 import { Eyebrow, IconTile, PageHeader } from "@/components/site/ui";
 import {
@@ -57,7 +58,11 @@ const measures = [
   },
 ];
 
-const complianceItems = [
+type ComplianceItem =
+  | { label: string; logo: string }
+  | { label: string; icon: (props: SVGProps<SVGSVGElement>) => ReactElement };
+
+const complianceItems: ComplianceItem[] = [
   { label: "Standar Kemenkes", logo: "/images/integrations/kemenkes.png" },
   { label: "SATUSEHAT", logo: "/images/integrations/satusehat.png" },
   { label: "UU Pelindungan Data Pribadi", icon: ScaleIcon },
