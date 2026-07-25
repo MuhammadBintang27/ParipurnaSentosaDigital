@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/case-studies";
 import { prisma } from "@/lib/prisma";
 
-const BASE_URL = "https://paripurnasentosadigital.com";
+const BASE_URL = "https://paripurnasentosadigital.id";
 
 const staticRoutes = [
   "",

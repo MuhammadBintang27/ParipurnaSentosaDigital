@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://paripurnasentosadigital.com"),
+  metadataBase: new URL("https://paripurnasentosadigital.id"),
   title: {
     default: "Paripurna Sentosa Digital: Software SIMRS & Apotek",
     template: "%s | Paripurna Sentosa Digital",
