@@ -20,17 +20,14 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-12 text-sm text-muted-foreground">
         <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5">
+            <Link href="/" className="flex items-center">
               <Image
                 src="/images/logo.png"
                 alt="Paripurna Sentosa Digital"
-                width={32}
-                height={32}
-                className="h-8 w-8 rounded-lg object-contain"
+                width={707}
+                height={353}
+                className="h-8 w-auto object-contain"
               />
-              <span className="text-sm font-semibold text-foreground">
-                Paripurna Sentosa Digital
-              </span>
             </Link>
             <p className="mt-3">
               Solusi manajemen digital untuk rumah sakit, klinik, dan apotek di Indonesia.

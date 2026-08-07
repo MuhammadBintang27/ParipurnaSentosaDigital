@@ -66,18 +66,15 @@ function Chevron({ open }: { open: boolean }) {
 
 function Logo({ onClick }: { onClick?: () => void }) {
   return (
-    <Link href="/" className="group flex items-center gap-2.5" onClick={onClick}>
+    <Link href="/" className="group flex items-center" onClick={onClick}>
       <Image
         src="/images/logo.png"
         alt="Paripurna Sentosa Digital"
-        width={36}
-        height={36}
-        className="h-9 w-9 rounded-lg object-contain transition-transform duration-200 group-hover:scale-105"
+        width={707}
+        height={353}
+        className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
         priority
       />
-      <span className="text-base font-bold uppercase tracking-wide text-foreground sm:text-lg">
-        Paripurna Sentosa Digital
-      </span>
     </Link>
   );
 }
