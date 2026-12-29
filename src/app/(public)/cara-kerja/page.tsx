@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { CtaSection, Eyebrow, IconTile, PageHeader } from "@/components/site/ui";
-import { CheckIcon, HospitalIcon, StethoscopeIcon } from "@/components/site/icons";
+import { CtaSection, Eyebrow, PageHeader } from "@/components/site/ui";
+import { CheckIcon } from "@/components/site/icons";
 
 export const metadata: Metadata = {
   title: "Cara Kerja: Proses Implementasi",
@@ -41,13 +41,11 @@ const steps = [
 
 const timelineEstimates = [
   {
-    icon: StethoscopeIcon,
     value: "2–4 Minggu",
     label: "Klinik & Apotek",
     description: "Implementasi cepat untuk skala klinik pratama, klinik utama, dan apotek.",
   },
   {
-    icon: HospitalIcon,
     value: "1–3 Bulan",
     label: "Rumah Sakit",
     description: "Menyesuaikan cakupan modul dan kompleksitas operasional rumah sakit.",
@@ -142,8 +140,7 @@ export default function CaraKerjaPage() {
                 key={item.label}
                 className="flex flex-col items-center rounded-xl border border-border bg-background p-8 text-center"
               >
-                <IconTile icon={item.icon} className="h-12 w-12" />
-                <p className="mt-5 bg-gradient-to-br from-primary-600 to-primary-800 bg-clip-text text-3xl font-bold tracking-tight text-transparent">
+                <p className="text-3xl font-bold tracking-tight text-foreground">
                   {item.value}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-foreground">{item.label}</p>

@@ -37,8 +37,8 @@ export default function Footer() {
             <ColumnHeading>Produk</ColumnHeading>
             <ul className="mt-3 space-y-1.5">
               <li><Link href="/produk/simrs" className="hover:text-foreground transition-colors">PointMedic SIMRS</Link></li>
-              <li><Link href="/produk/klinik" className="hover:text-foreground transition-colors">PointMedic Klinik</Link></li>
-              <li><Link href="/produk/apotek" className="hover:text-foreground transition-colors">SIM Apotek</Link></li>
+              <li><Link href="/produk/klinik" className="hover:text-foreground transition-colors">Coreclinic</Link></li>
+              <li><Link href="/produk/apotek" className="hover:text-foreground transition-colors">Corepotek</Link></li>
             </ul>
           </div>
           <div>

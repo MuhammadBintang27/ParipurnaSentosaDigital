@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
-
-const WHATSAPP_NUMBER = "6281215294399";
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 
 const inputClass =
   "w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground focus:border-primary-400 focus:ring-2 focus:ring-primary-100";
@@ -104,8 +103,8 @@ export default function ContactForm() {
           <select id="product" name="product" className={inputClass} defaultValue="">
             <option value="">Pilih produk (opsional)</option>
             <option value="PointMedic SIMRS">PointMedic SIMRS</option>
-            <option value="PointMedic Klinik">PointMedic Klinik</option>
-            <option value="SIM Apotek">SIM Apotek</option>
+            <option value="Coreclinic">Coreclinic</option>
+            <option value="Corepotek">Corepotek</option>
             <option value="Belum yakin">Belum yakin / konsultasi</option>
           </select>
         </div>

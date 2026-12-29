@@ -329,63 +329,18 @@ h6 {
   }
 }
 
-/* Diagram integrasi (hub-and-spoke) — cincin berputar, garis data mengalir,
-   dan badge yang mengambang pelan agar diagram terasa "hidup". */
-@keyframes spin-slow {
+/* Peta integrasi — titik data berjalan di sepanjang garis penghubung. */
+@keyframes data-flow {
   to {
-    transform: rotate(360deg);
+    stroke-dashoffset: -56;
   }
 }
-.animate-spin-slow {
-  animation: spin-slow 40s linear infinite;
-}
-
-@keyframes dash-flow {
-  to {
-    stroke-dashoffset: -20;
-  }
-}
-.animate-dash-flow {
-  stroke-dasharray: 3 5;
-  animation: dash-flow 1.4s linear infinite;
-}
-
-@keyframes float-badge {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translateY(0);
-  }
-  50% {
-    transform: translate(-50%, -50%) translateY(-8px);
-  }
-}
-.animate-float {
-  animation: float-badge 4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-spin-slow,
-  .animate-dash-flow,
-  .animate-float {
-    animation: none;
-  }
-}
-
-/* Bar chart hero — batang tumbuh saat mount, dari bawah ke atas. */
-@keyframes bar-grow {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-.animate-bar-grow {
-  transform-origin: bottom;
-  animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.animate-data-flow {
+  stroke-dasharray: 0.1 28;
+  animation: data-flow 2.4s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-bar-grow {
+  .animate-data-flow {
     animation: none;
   }
 }

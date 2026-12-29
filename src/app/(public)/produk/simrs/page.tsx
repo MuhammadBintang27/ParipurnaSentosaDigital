@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
 import ProductPage from "@/components/site/ProductPage";
-import {
-  BadgeCheckIcon,
-  DatabaseIcon,
-  HospitalIcon,
-  LayersIcon,
-  PillIcon,
-  PlugIcon,
-} from "@/components/site/icons";
+import { MockRekamMedis, MockResep, MockSatusehat, MockTriase } from "@/components/site/mockups";
 
 export const metadata: Metadata = {
   title: "PointMedic SIMRS: Sistem Informasi Manajemen Rumah Sakit",
@@ -22,65 +15,68 @@ export default function SimrsPage() {
       headline="Sistem Informasi Manajemen Rumah Sakit yang menyeluruh"
       tagline="Satu platform untuk seluruh operasional rumah sakit, dari pendaftaran pasien hingga klaim BPJS, terhubung penuh dengan SATUSEHAT."
       highlights={["Sesuai standar Kemenkes", "Klaim INA-CBG", "Terintegrasi SATUSEHAT & BPJS"]}
-      screenshot="/images/home/rs.webp"
-      screenshotWidth={1614}
-      screenshotHeight={668}
+      screenshot="/images/produk/pointmedic-simrs.webp"
       featuresHeading="Semua fungsi rumah sakit dalam satu sistem"
       features={[
         {
-          icon: HospitalIcon,
           title: "Rekam Medis Elektronik",
+          visual: <MockRekamMedis />,
           description:
-            "RME lengkap sesuai kaidah klinis, terenkripsi, dengan jejak audit setiap perubahan data pasien.",
+            "CPPT, kajian awal, konsultasi dokter, dan riwayat pasien dalam satu RME, lengkap dengan pemantauan kelengkapan berkas.",
         },
         {
-          icon: LayersIcon,
-          title: "Rawat Inap & Rawat Jalan",
+          title: "IGD, Rawat Jalan & Rawat Inap",
+          visual: <MockTriase />,
           description:
-            "Manajemen bed, poliklinik, IGD, hingga tindakan medis dalam alur kerja yang terintegrasi.",
+            "Triase IGD, form khusus tiap poli (gigi, anak, obgyn, jantung, paru, jiwa), rawat inap, hingga kamar operasi.",
         },
         {
-          icon: PillIcon,
-          title: "Farmasi & Depo",
+          title: "Farmasi & Persediaan",
+          visual: <MockResep />,
           description:
-            "Resep elektronik, stok multi-depo, dan kontrol obat yang akurat hingga tingkat batch.",
+            "Resep, permintaan dan transfer antar unit, retur, pemesanan, penerimaan, serta stock opname.",
         },
         {
-          icon: DatabaseIcon,
+          title: "Integrasi SATUSEHAT",
+          visual: <MockSatusehat />,
+          description:
+            "Kirim data per batch, pantau status tiap resource per kunjungan, dan kirim ulang yang gagal.",
+        },
+        {
           title: "Laboratorium & Radiologi",
           description:
-            "Order penunjang, integrasi LIS/PACS, dan hasil pemeriksaan yang langsung masuk ke RME.",
+            "Order penunjang dari poli dan ruangan, sinkron hasil dari LIS, tanda tangan elektronik, dan pemetaan LOINC.",
         },
         {
-          icon: BadgeCheckIcon,
           title: "Billing & Klaim BPJS",
           description:
-            "Kasir terpusat, tarif fleksibel, serta grouping dan pengajuan klaim INA-CBG yang efisien.",
+            "Kasir terpusat, klaim INA-CBG dan alur iDRG, Apotek Online BPJS, serta pengelolaan klaim pending.",
+        },
+      ]}
+      modulesHeading="Dari pasien datang sampai laporan, semuanya tersambung"
+      moduleStages={[
+        {
+          stage: "Pasien datang",
+          modules: ["Pendaftaran, SEP & Antrian", "IGD & Triase"],
         },
         {
-          icon: PlugIcon,
-          title: "Integrasi SATUSEHAT",
-          description:
-            "Pengiriman resource FHIR otomatis dengan antrean, retry, dan pemantauan status real-time.",
+          stage: "Pelayanan",
+          modules: ["Poliklinik", "Rawat Inap", "Kamar Operasi (OK)", "Partograf & Odontogram"],
+        },
+        {
+          stage: "Penunjang",
+          modules: ["Laboratorium & Sinkron LIS", "Permintaan Radiologi", "Farmasi & Persediaan", "Gizi, Imunisasi & UTD"],
+        },
+        {
+          stage: "Pembayaran",
+          modules: ["Kasir & Billing", "Klaim BPJS (INA-CBG)"],
+        },
+        {
+          stage: "Pelaporan",
+          modules: ["Integrasi SATUSEHAT", "Dashboard Rujukan", "Laporan BOR & Kunjungan"],
         },
       ]}
-      modulesHeading="Modul yang tersedia"
-      modules={[
-        "Pendaftaran & Antrian",
-        "Rekam Medis Elektronik",
-        "IGD & Rawat Jalan",
-        "Rawat Inap & Manajemen Bed",
-        "Kamar Operasi (OK)",
-        "Farmasi & Gudang Obat",
-        "Laboratorium (LIS)",
-        "Radiologi (PACS)",
-        "Kasir & Billing",
-        "Klaim BPJS (INA-CBG)",
-        "Keuangan & Akuntansi",
-        "Manajemen SDM & Jadwal",
-        "Laporan Manajemen",
-        "Integrasi SATUSEHAT",
-      ]}
+      baseModules={["Rekam Medis Elektronik"]}
     />
   );
 }

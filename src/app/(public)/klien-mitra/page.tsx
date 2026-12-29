@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Eyebrow, IconTile, PageHeader } from "@/components/site/ui";
-import { HospitalIcon, PillIcon, StethoscopeIcon } from "@/components/site/icons";
+import { Eyebrow, FeatureGrid, PageHeader } from "@/components/site/ui";
 import { clients } from "@/lib/clients";
+import { MockAntrean, MockLaba, MockTriase } from "@/components/site/mockups";
 
 export const metadata: Metadata = {
   title: "Klien & Mitra",
@@ -12,26 +12,25 @@ export const metadata: Metadata = {
 
 const segments = [
   {
-    icon: HospitalIcon,
     title: "Rumah Sakit",
+    visual: <MockTriase />,
     description: "Tipe A hingga D, negeri maupun swasta.",
   },
   {
-    icon: StethoscopeIcon,
     title: "Klinik",
-    description: "Klinik pratama dan utama, termasuk jaringan multi-cabang.",
+    visual: <MockAntrean />,
+    description: "Klinik pratama dan klinik utama.",
   },
   {
-    icon: PillIcon,
     title: "Apotek",
-    description: "Apotek mandiri hingga jaringan multi-outlet.",
+    visual: <MockLaba />,
+    description: "Apotek mandiri dan apotek di fasilitas kesehatan.",
   },
 ];
 
 const partnerCategories = [
   "Payment Gateway",
   "Perangkat Lab (LIS)",
-  "Radiologi (PACS)",
   "Infrastruktur Cloud",
   "WhatsApp Gateway",
 ];
@@ -77,26 +76,7 @@ export default function KlienMitraPage() {
 
       {/* Segmen */}
       <section className="mx-auto max-w-6xl px-6 pb-20">
-        <div className="grid gap-6 sm:grid-cols-3">
-          {segments.map((s) => (
-            <div
-              key={s.title}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-8 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary-300 hover:shadow-xl"
-            >
-              <div
-                aria-hidden="true"
-                className="bg-accent-teal/15 pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-              />
-              <div className="relative">
-                <IconTile icon={s.icon} className="h-12 w-12" />
-              </div>
-              <h3 className="relative mt-5 font-semibold text-foreground">{s.title}</h3>
-              <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">
-                {s.description}
-              </p>
-            </div>
-          ))}
-        </div>
+        <FeatureGrid items={segments} />
       </section>
 
       {/* Mitra */}

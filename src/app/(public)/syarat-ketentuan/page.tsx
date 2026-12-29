@@ -22,7 +22,7 @@ export default function SyaratKetentuanPage() {
             Syarat dan Ketentuan ini (&ldquo;Ketentuan&rdquo;) mengatur akses dan
             penggunaan Anda atas situs web serta layanan yang disediakan oleh Paripurna
             Sentosa Digital (&ldquo;kami&rdquo;), termasuk produk PointMedic SIMRS,
-            PointMedic Klinik, dan SIM Apotek. Mohon baca Ketentuan ini dengan saksama
+            Coreclinic, dan Corepotek. Mohon baca Ketentuan ini dengan saksama
             sebelum menggunakan situs dan layanan kami.
           </p>
 

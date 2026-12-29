@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaSection, Eyebrow, IconTile } from "@/components/site/ui";
-import { AlertIcon, ArrowRightIcon, BadgeCheckIcon } from "@/components/site/icons";
+import { CtaSection, Eyebrow } from "@/components/site/ui";
+import { ArrowRightIcon } from "@/components/site/icons";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 import CaseStudyCard from "../CaseStudyCard";
 
@@ -122,15 +122,13 @@ export default async function CaseStudyDetail({
             <ArrowRightIcon className="h-5 w-5 text-primary-600" />
           </div>
           <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
-            <IconTile icon={AlertIcon} className="h-11 w-11" />
-            <div className="mt-5">
+            <div>
               <Eyebrow>Tantangan</Eyebrow>
             </div>
             <p className="mt-4 leading-relaxed text-muted-foreground">{cs.challenge}</p>
           </div>
           <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
-            <IconTile icon={BadgeCheckIcon} className="h-11 w-11" />
-            <div className="mt-5">
+            <div>
               <Eyebrow>Solusi</Eyebrow>
             </div>
             <p className="mt-4 leading-relaxed text-muted-foreground">{cs.solution}</p>

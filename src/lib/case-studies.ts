@@ -50,11 +50,11 @@ export const caseStudies: CaseStudy[] = [
     logo: "/images/clients/klinik-permata-medika.jpg",
     sector: "Klinik",
     summary:
-      "Antrian online dan rekam medis elektronik membuat alur pelayanan lebih cepat dan teratur.",
+      "Pendaftaran terpadu dan rekam medis elektronik membuat alur pelayanan lebih cepat dan teratur.",
     challenge:
       "Antrian menumpuk di loket dan pencarian rekam medis manual memperlambat pelayanan.",
     solution:
-      "Penerapan PointMedic Klinik dengan pendaftaran & antrian online serta RME yang mudah ditelusuri.",
+      "Penerapan Coreclinic dengan pendaftaran pasien umum & BPJS serta RME yang mudah ditelusuri.",
     results: [
       { value: "-50%", label: "Waktu tunggu di loket" },
       { value: "3x", label: "Lebih cepat cari rekam medis" },

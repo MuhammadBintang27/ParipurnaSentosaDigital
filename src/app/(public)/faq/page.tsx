@@ -13,7 +13,7 @@ const groups = [
     items: [
       {
         q: "Apa saja produk yang ditawarkan?",
-        a: "Kami menyediakan PointMedic SIMRS untuk rumah sakit, PointMedic Klinik untuk klinik pratama/utama, dan SIM Apotek untuk apotek. Ketiganya dapat dipakai terpisah maupun terintegrasi.",
+        a: "Kami menyediakan PointMedic SIMRS untuk rumah sakit, Coreclinic untuk klinik pratama/utama, dan Corepotek untuk apotek. Masing-masing dapat dipakai secara terpisah.",
       },
       {
         q: "Apakah sistem bisa dipakai oleh fasilitas kecil?",
@@ -43,11 +43,11 @@ const groups = [
     items: [
       {
         q: "Apakah sudah terintegrasi dengan SATUSEHAT?",
-        a: "Ya. Sistem kami mengirim data ke SATUSEHAT secara otomatis dengan antrean dan pemantauan status.",
+        a: "Ya. PointMedic SIMRS dan Coreclinic terintegrasi dengan SATUSEHAT. Di SIMRS, status pengiriman dapat dipantau per kunjungan.",
       },
       {
         q: "Apakah mendukung klaim BPJS?",
-        a: "Ya. Kami terintegrasi dengan layanan BPJS (VClaim & Antrean Online) untuk verifikasi kepesertaan dan pengajuan klaim.",
+        a: "Ya. PointMedic SIMRS dan Coreclinic terintegrasi dengan layanan BPJS (VClaim & Antrean Online) untuk verifikasi kepesertaan dan pengajuan klaim.",
       },
     ],
   },

@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Eyebrow, IconTile, PageHeader } from "@/components/site/ui";
-import { HeadsetIcon, HospitalIcon } from "@/components/site/icons";
+import { Eyebrow, PageHeader } from "@/components/site/ui";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Kontak: Minta Demo & Konsultasi",
   description:
-    "Hubungi Paripurna Sentosa Digital untuk demo gratis atau konsultasi kebutuhan PointMedic SIMRS, PointMedic Klinik, dan SIM Apotek. Tim kami siap membantu.",
+    "Hubungi Paripurna Sentosa Digital untuk demo gratis atau konsultasi kebutuhan PointMedic SIMRS, Coreclinic, dan Corepotek. Tim kami siap membantu.",
 };
 
 const contactInfo = [
-  { icon: HeadsetIcon, label: "Telepon / WhatsApp", value: "+62 812-1529-4399" },
-  { icon: HospitalIcon, label: "Kantor", value: "Aceh Barat, Aceh, Indonesia" },
+  { label: "Telepon / WhatsApp", value: "+62 812-1529-4399" },
+  { label: "Kantor", value: "Aceh Barat, Aceh, Indonesia" },
 ];
 
 export default function KontakPage() {
@@ -46,8 +45,7 @@ export default function KontakPage() {
 
             <div className="mt-8 space-y-5">
               {contactInfo.map((info) => (
-                <div key={info.label} className="flex items-center gap-4">
-                  <IconTile icon={info.icon} className="h-11 w-11 shrink-0" />
+                <div key={info.label} className="border-t border-border pt-4">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                       {info.label}

@@ -14,8 +14,8 @@ const menus: Menu[] = [
     label: "Produk",
     items: [
       { href: "/produk/simrs", label: "PointMedic SIMRS", desc: "Sistem informasi rumah sakit" },
-      { href: "/produk/klinik", label: "PointMedic Klinik", desc: "Untuk klinik pratama & utama" },
-      { href: "/produk/apotek", label: "SIM Apotek", desc: "Untuk apotek & farmasi" },
+      { href: "/produk/klinik", label: "Coreclinic", desc: "Untuk klinik pratama & utama" },
+      { href: "/produk/apotek", label: "Corepotek", desc: "Untuk apotek & farmasi" },
     ],
   },
   {
